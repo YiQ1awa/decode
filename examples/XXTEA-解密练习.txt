@@ -1,0 +1,24 @@
+﻿XXTEA 独立参考密文解密练习
+
+分类/算法：XXTEA
+操作：解密
+处理模式：魔改模式
+魔改配置：到“设置魔改参数”导入 XXTEA-magic.json，然后应用并返回。
+
+输入格式：Hex
+密文：
+86d937eb68726accc1dd60c9d06e2e26a690a9802e17d09efbfed3cf1ddc05c6
+
+Key 格式：Hex
+Key：30313233343536373839616263646566
+
+数据序与 Key 序：小端
+Delta：0x9e3779b9
+循环数：0
+XXTEA 尾附长度：勾选
+模式：ECB（XXTEA 实际为整段）
+填充：None
+
+输出格式 UTF-8，正确原文：flag{中文_magic_wcydecode}
+
+注意：只导入魔改 JSON 不会自动填写 Key、IV、模式、填充和 TEA 主页面参数。

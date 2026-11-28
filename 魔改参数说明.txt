@@ -1,0 +1,80 @@
+﻿wcydecode 3.0 魔改参数与精确语义
+====================================
+主页面选“魔改模式”，点击“设置魔改参数 / 导入配置”。编辑器的 True=启用，False=关闭。
+在属性表选中一行，下方会显示说明；长 S 表可用“编辑 S 表 / S-box”打开多行编辑器。
+预设下拉框选完后还需点击“应用预设”，它会替换当前窗口中的全部魔改参数。
+“取消”不会写回主页面，“应用并返回”先校验后写回。
+
+JSON 外层：
+  {"Version":1,"Algorithm":"AES","Config":{"Aes":{"Rounds":8}}}
+Version 是配置架构版本，当前为 1，不是应用版本。Algorithm 必须匹配当前页。
+未写的合法参数使用默认值。字段名大小写必须一致，未知字段会报错，避免拼写被忽略。
+整数参数必须是 JSON 整数，不能用小数或字符串；布尔 true/false 不要加引号。
+例如上面的最小配置仅把 AES 改成 8 轮，其余保持标准。
+主页面实际 Key、IV、模式、填充和 TEA 的 Delta/循环数/封装不在这个文件中。
+
+Config.Plain / Cipher / Key：
+  XorHex=""：重复字节 XOR，留空禁用。只支持 Hex，每字节两位。
+  Add=0：模 256 加法，范围 -255..255。
+  Rotate=0：8 位字节循环左移，0..7。
+  SwapBytes=0：0 不变，2/4/8 表示每组字节反转。不是把整段 uint32 数组反转。
+  Reverse=false：整段字节反转。
+加密时每条管线严格按上面列出的顺序执行，解密对 Plain/Cipher 严格反向。
+XOR 的掩码索引以该管线开始时的字节位置计，先 XOR 后 Reverse 与先 Reverse 后 XOR 不同。
+
+Config.Tea（主页面 TEA/XTEA/XXTEA 共用）：
+  Left=4、Right=5：仅 TEA/XTEA 两个 mix 位移。
+  InitialSum="0x00000000"：加密开始的 sum；解密自动计算起点 initial+Delta*q。
+  KeyOrder="0,1,2,3"：输入 Key 做 Key 管线后按主页面 Key 序装成 4 个 uint32，
+    再得到 k'[i]=k[KeyOrder[i]]，必须为 0..3 的不重复排列。
+  ReverseWords=false：TEA/XTEA 每分组输出两字交换；XXTEA 整段输出字序反转。
+    解密在逆内核前撤销字序修改，之后才执行 CBC 解链/XXTEA 长度处理。
+  XorUpdate=false：false 为加密 v += mix、解密 v -= mix；true 均为 v ^= mix。
+  IndexShift=11：仅 XTEA 的 k[(sum >> IndexShift)&3]。
+  ZRight=5、YLeft=2、YRight=3、ZLeft=4、EShift=2：仅 XXTEA：
+    e=(sum>>EShift)&3
+    MX=(((z>>ZRight)^(y<<YLeft))+((y>>YRight)^(z<<ZLeft)))
+       ^((sum^y)+(k[(p&3)^e]^z))
+全部位移范围 0..31，全部加减乘与左移截断为 uint32，右移为逻辑右移。
+改变 InitialSum 不会改变 Delta 加减所在位置；不包含任意调换 sum 更新时机的表达式。
+
+Config.Rc4：
+  SBoxHex=""：留空为 S[i]=i，或填写 256 字节置换。
+  ReverseS=false：若启用，在自定义/标准初始 S 上再进行整表倒序。
+  KsaRounds=1、KsaJ=0、KsaAdd=0、KeyOffset=0：
+    j=KsaJ
+    重复 KsaRounds 次（1..32）：
+      for i=0..255:
+        j=(j+S[i]+key[(i+KeyOffset)%key.length]+KsaAdd)&255
+        swap(S[i],S[j])
+    多轮扫描之间不重置 j。
+  InitialI=0、InitialJ=0、Step=1、PrgaAdd=0、SwapBeforeOutput=true：
+    i=InitialI; j=InitialJ
+    每字节：i=(i+Step)&255; j=(j+S[i]+PrgaAdd)&255
+      若 SwapBeforeOutput=true，先 swap(S[i],S[j])
+      stream=S[(S[i]+S[j])&255]
+      若 SwapBeforeOutput=false，此时再 swap(S[i],S[j])
+      output=input XOR stream
+  ExtraDrop=0：先丢弃主页面 Drop-N + ExtraDrop 个流字节，再开始异或。
+KSA/PRGA 的初值、增量和 Key 索引偏移取 0..255，Step=0 也会按定义执行。
+
+Config.Aes：
+  Rounds=0：按 Key 长度自动 10/12/14；非零 1..32 为实际轮数。
+  SBoxHex=""：标准 S-box；自定义需 256 字节置换，逆表自动推导。
+  CustomKeySBox=true：Key 扩展用该 S-box；false 为 Key 扩展仍用标准表。
+  RowShifts="0,1,2,3"：四行分别左移 0..3 格，各行值无需互不相同。
+  NoMixColumns=false：true 时每一轮都省略 MixColumns。
+  FinalMix=false：true 时末轮也执行 MixColumns（若 NoMixColumns=true，仍全部省略）。
+  RconStart=1：首个 Rcon 字节 0..255；后续按标准 AES GF(2^8) 乘 2。
+  CounterOffset=0、CounterBytes=16、CounterLittleEndian=false：仅 CTR 有效。
+    从 IV 的 offset 开始取 bytes 个字节，按指定大小端整数递增，其他 IV 字节不变。
+    offset 0..15，bytes>=1，offset+bytes<=16；计数溢出且还需下一组时拒绝继续。
+
+软件 AES 加密：
+  状态按列优先装入 16 字节 → AddRoundKey(0)
+  r=1..Rounds：SubBytes → ShiftRows → 可选 MixColumns → AddRoundKey(r)
+解密按相反顺序应用逆运算；Key 扩展使用标准 Nk=4/6/8 字递推公式和指定轮数。
+普通末轮没有 MixColumns；NoMixColumns 优先于 FinalMix。
+不支持任意轮密钥表、任意 MixColumns 矩阵、改变有限域多项式或重新安排 AES 轮步骤。
+
+如需表达当前参数以外的目标实现，请依据源码调整，不能把“魔改”当作任意程序的自动识别。

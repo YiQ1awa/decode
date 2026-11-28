@@ -1,0 +1,2 @@
+# Preserve release file bytes, including existing checksum targets.
+* -text

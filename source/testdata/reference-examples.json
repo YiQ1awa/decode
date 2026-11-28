@@ -1,0 +1,412 @@
+[
+  {
+    "Algorithm": "TEA",
+    "Mode": "ECB",
+    "Padding": "PKCS7",
+    "Rounds": 32,
+    "Delta": "0x9e3779b9",
+    "DataBigEndian": false,
+    "KeyBigEndian": false,
+    "IncludeLength": false,
+    "Drop": 0,
+    "KeyHex": "30313233343536373839616263646566",
+    "IVHex": "0000000000000000",
+    "PlainHex": "666c61677be4b8ade696875f6d616769635f7763796465636f64657d",
+    "CipherHex": "eff39b529bf4275e63ae9af156a1763885d3ff649b51a2126008627416259e7b",
+    "Profile": {
+      "Version": 1,
+      "Algorithm": "TEA",
+      "Config": {
+        "Plain": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Cipher": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Key": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Tea": {
+          "Left": 3,
+          "Right": 7,
+          "InitialSum": "0x00000000",
+          "KeyOrder": "0,1,2,3",
+          "ReverseWords": false,
+          "XorUpdate": false,
+          "IndexShift": 11,
+          "ZRight": 6,
+          "YLeft": 3,
+          "YRight": 4,
+          "ZLeft": 5,
+          "EShift": 2
+        },
+        "Rc4": {
+          "SBoxHex": "",
+          "ReverseS": false,
+          "KsaRounds": 1,
+          "KsaJ": 0,
+          "KsaAdd": 0,
+          "KeyOffset": 0,
+          "InitialI": 0,
+          "InitialJ": 0,
+          "Step": 1,
+          "PrgaAdd": 0,
+          "SwapBeforeOutput": true,
+          "ExtraDrop": 0
+        },
+        "Aes": {
+          "Rounds": 0,
+          "SBoxHex": "",
+          "CustomKeySBox": true,
+          "RowShifts": "0,1,2,3",
+          "NoMixColumns": false,
+          "FinalMix": false,
+          "RconStart": 1,
+          "CounterOffset": 0,
+          "CounterBytes": 16,
+          "CounterLittleEndian": false
+        }
+      }
+    }
+  },
+  {
+    "Algorithm": "XTEA",
+    "Mode": "ECB",
+    "Padding": "PKCS7",
+    "Rounds": 32,
+    "Delta": "0x9e3779b9",
+    "DataBigEndian": false,
+    "KeyBigEndian": false,
+    "IncludeLength": false,
+    "Drop": 0,
+    "KeyHex": "30313233343536373839616263646566",
+    "IVHex": "0000000000000000",
+    "PlainHex": "666c61677be4b8ade696875f6d616769635f7763796465636f64657d",
+    "CipherHex": "3545dc4f6d4dbdc914cc78330113c9afd93522df3122aa7120fe1b4c96320787",
+    "Profile": {
+      "Version": 1,
+      "Algorithm": "XTEA",
+      "Config": {
+        "Plain": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Cipher": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Key": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Tea": {
+          "Left": 3,
+          "Right": 7,
+          "InitialSum": "0x00000000",
+          "KeyOrder": "0,1,2,3",
+          "ReverseWords": false,
+          "XorUpdate": false,
+          "IndexShift": 11,
+          "ZRight": 6,
+          "YLeft": 3,
+          "YRight": 4,
+          "ZLeft": 5,
+          "EShift": 2
+        },
+        "Rc4": {
+          "SBoxHex": "",
+          "ReverseS": false,
+          "KsaRounds": 1,
+          "KsaJ": 0,
+          "KsaAdd": 0,
+          "KeyOffset": 0,
+          "InitialI": 0,
+          "InitialJ": 0,
+          "Step": 1,
+          "PrgaAdd": 0,
+          "SwapBeforeOutput": true,
+          "ExtraDrop": 0
+        },
+        "Aes": {
+          "Rounds": 0,
+          "SBoxHex": "",
+          "CustomKeySBox": true,
+          "RowShifts": "0,1,2,3",
+          "NoMixColumns": false,
+          "FinalMix": false,
+          "RconStart": 1,
+          "CounterOffset": 0,
+          "CounterBytes": 16,
+          "CounterLittleEndian": false
+        }
+      }
+    }
+  },
+  {
+    "Algorithm": "XXTEA",
+    "Mode": "ECB",
+    "Padding": "None",
+    "Rounds": 0,
+    "Delta": "0x9e3779b9",
+    "DataBigEndian": false,
+    "KeyBigEndian": false,
+    "IncludeLength": true,
+    "Drop": 0,
+    "KeyHex": "30313233343536373839616263646566",
+    "IVHex": "0000000000000000",
+    "PlainHex": "666c61677be4b8ade696875f6d616769635f7763796465636f64657d",
+    "CipherHex": "86d937eb68726accc1dd60c9d06e2e26a690a9802e17d09efbfed3cf1ddc05c6",
+    "Profile": {
+      "Version": 1,
+      "Algorithm": "XXTEA",
+      "Config": {
+        "Plain": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Cipher": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Key": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Tea": {
+          "Left": 3,
+          "Right": 7,
+          "InitialSum": "0x00000000",
+          "KeyOrder": "0,1,2,3",
+          "ReverseWords": false,
+          "XorUpdate": false,
+          "IndexShift": 11,
+          "ZRight": 6,
+          "YLeft": 3,
+          "YRight": 4,
+          "ZLeft": 5,
+          "EShift": 2
+        },
+        "Rc4": {
+          "SBoxHex": "",
+          "ReverseS": false,
+          "KsaRounds": 1,
+          "KsaJ": 0,
+          "KsaAdd": 0,
+          "KeyOffset": 0,
+          "InitialI": 0,
+          "InitialJ": 0,
+          "Step": 1,
+          "PrgaAdd": 0,
+          "SwapBeforeOutput": true,
+          "ExtraDrop": 0
+        },
+        "Aes": {
+          "Rounds": 0,
+          "SBoxHex": "",
+          "CustomKeySBox": true,
+          "RowShifts": "0,1,2,3",
+          "NoMixColumns": false,
+          "FinalMix": false,
+          "RconStart": 1,
+          "CounterOffset": 0,
+          "CounterBytes": 16,
+          "CounterLittleEndian": false
+        }
+      }
+    }
+  },
+  {
+    "Algorithm": "RC4",
+    "Mode": "ECB",
+    "Padding": "PKCS7",
+    "Rounds": 32,
+    "Delta": "0x9e3779b9",
+    "DataBigEndian": false,
+    "KeyBigEndian": false,
+    "IncludeLength": false,
+    "Drop": 0,
+    "KeyHex": "4b6579",
+    "IVHex": "0000000000000000",
+    "PlainHex": "666c61677be4b8ade696875f6d616769635f7763796465636f64657d",
+    "CipherHex": "24e07a5a20e7de09742f37ac85d08ec8478a52f56c090bd934e5252f",
+    "Profile": {
+      "Version": 1,
+      "Algorithm": "RC4",
+      "Config": {
+        "Plain": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Cipher": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Key": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Tea": {
+          "Left": 4,
+          "Right": 5,
+          "InitialSum": "0x00000000",
+          "KeyOrder": "0,1,2,3",
+          "ReverseWords": false,
+          "XorUpdate": false,
+          "IndexShift": 11,
+          "ZRight": 5,
+          "YLeft": 2,
+          "YRight": 3,
+          "ZLeft": 4,
+          "EShift": 2
+        },
+        "Rc4": {
+          "SBoxHex": "",
+          "ReverseS": true,
+          "KsaRounds": 1,
+          "KsaJ": 0,
+          "KsaAdd": 0,
+          "KeyOffset": 0,
+          "InitialI": 0,
+          "InitialJ": 0,
+          "Step": 1,
+          "PrgaAdd": 0,
+          "SwapBeforeOutput": true,
+          "ExtraDrop": 0
+        },
+        "Aes": {
+          "Rounds": 0,
+          "SBoxHex": "",
+          "CustomKeySBox": true,
+          "RowShifts": "0,1,2,3",
+          "NoMixColumns": false,
+          "FinalMix": false,
+          "RconStart": 1,
+          "CounterOffset": 0,
+          "CounterBytes": 16,
+          "CounterLittleEndian": false
+        }
+      }
+    }
+  },
+  {
+    "Algorithm": "AES",
+    "Mode": "CBC",
+    "Padding": "PKCS7",
+    "Rounds": 32,
+    "Delta": "0x9e3779b9",
+    "DataBigEndian": false,
+    "KeyBigEndian": false,
+    "IncludeLength": false,
+    "Drop": 0,
+    "KeyHex": "30313233343536373839616263646566",
+    "IVHex": "00000000000000000000000000000000",
+    "PlainHex": "666c61677be4b8ade696875f6d616769635f7763796465636f64657d",
+    "CipherHex": "0c01aae867138cb0aacafc55f5a832cdb920b090e5993c2e76133a0ce2ef4681",
+    "Profile": {
+      "Version": 1,
+      "Algorithm": "AES",
+      "Config": {
+        "Plain": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Cipher": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Key": {
+          "XorHex": "",
+          "Add": 0,
+          "Rotate": 0,
+          "SwapBytes": 0,
+          "Reverse": false
+        },
+        "Tea": {
+          "Left": 4,
+          "Right": 5,
+          "InitialSum": "0x00000000",
+          "KeyOrder": "0,1,2,3",
+          "ReverseWords": false,
+          "XorUpdate": false,
+          "IndexShift": 11,
+          "ZRight": 5,
+          "YLeft": 2,
+          "YRight": 3,
+          "ZLeft": 4,
+          "EShift": 2
+        },
+        "Rc4": {
+          "SBoxHex": "",
+          "ReverseS": false,
+          "KsaRounds": 1,
+          "KsaJ": 0,
+          "KsaAdd": 0,
+          "KeyOffset": 0,
+          "InitialI": 0,
+          "InitialJ": 0,
+          "Step": 1,
+          "PrgaAdd": 0,
+          "SwapBeforeOutput": true,
+          "ExtraDrop": 0
+        },
+        "Aes": {
+          "Rounds": 0,
+          "SBoxHex": "001f141891080ca6536204489db4c815a9e1aa1e993a2493ceb7c1ccffc711a3d49ef045555c94af57c6869212bb527667a440a07bf566f96471e3818844d1166ae04f79780d39c33158b5d04a804ce730b2638e439fd23809a8dd5a292f3bacb38cc998202e50e6269a611c335ffccb32c023ecf1fe5b96dfd5b942739c90b1ae6f708f3cf42774a7c41d5e073e7a1003e22cbf4149f3eb258ddb77bd3d68b8835159692a65473fa1b0cf01f2f6871a84ab540eeeb62dca0f3597890619cd6bd91b464d7fc5d7a58bbe177c28dee8e9135dd6052b60956d025634dae5a27efd829bfb720abaedf7f87de48aad364bbcefc2ea6edc85210b22fa4e6cd337d875",
+          "CustomKeySBox": true,
+          "RowShifts": "0,1,2,3",
+          "NoMixColumns": false,
+          "FinalMix": false,
+          "RconStart": 1,
+          "CounterOffset": 0,
+          "CounterBytes": 16,
+          "CounterLittleEndian": false
+        }
+      }
+    }
+  }
+]

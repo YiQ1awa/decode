@@ -1,0 +1,12 @@
+# Local test logs and caches
+*.log
+__pycache__/
+*.py[cod]
+.vs/
+obj/
+*.pdb
+# Local settings and credentials
+.env
+.env.*
+*.user
+*.suo

@@ -1,0 +1,67 @@
+{
+  "Version": 1,
+  "Algorithm": "AES",
+  "Config": {
+    "Plain": {
+      "XorHex": "",
+      "Add": 0,
+      "Rotate": 0,
+      "SwapBytes": 0,
+      "Reverse": false
+    },
+    "Cipher": {
+      "XorHex": "",
+      "Add": 0,
+      "Rotate": 0,
+      "SwapBytes": 0,
+      "Reverse": false
+    },
+    "Key": {
+      "XorHex": "",
+      "Add": 0,
+      "Rotate": 0,
+      "SwapBytes": 0,
+      "Reverse": false
+    },
+    "Tea": {
+      "Left": 4,
+      "Right": 5,
+      "InitialSum": "0x00000000",
+      "KeyOrder": "0,1,2,3",
+      "ReverseWords": false,
+      "XorUpdate": false,
+      "IndexShift": 11,
+      "ZRight": 5,
+      "YLeft": 2,
+      "YRight": 3,
+      "ZLeft": 4,
+      "EShift": 2
+    },
+    "Rc4": {
+      "SBoxHex": "",
+      "ReverseS": false,
+      "KsaRounds": 1,
+      "KsaJ": 0,
+      "KsaAdd": 0,
+      "KeyOffset": 0,
+      "InitialI": 0,
+      "InitialJ": 0,
+      "Step": 1,
+      "PrgaAdd": 0,
+      "SwapBeforeOutput": true,
+      "ExtraDrop": 0
+    },
+    "Aes": {
+      "Rounds": 0,
+      "SBoxHex": "001f141891080ca6536204489db4c815a9e1aa1e993a2493ceb7c1ccffc711a3d49ef045555c94af57c6869212bb527667a440a07bf566f96471e3818844d1166ae04f79780d39c33158b5d04a804ce730b2638e439fd23809a8dd5a292f3bacb38cc998202e50e6269a611c335ffccb32c023ecf1fe5b96dfd5b942739c90b1ae6f708f3cf42774a7c41d5e073e7a1003e22cbf4149f3eb258ddb77bd3d68b8835159692a65473fa1b0cf01f2f6871a84ab540eeeb62dca0f3597890619cd6bd91b464d7fc5d7a58bbe177c28dee8e9135dd6052b60956d025634dae5a27efd829bfb720abaedf7f87de48aad364bbcefc2ea6edc85210b22fa4e6cd337d875",
+      "CustomKeySBox": true,
+      "RowShifts": "0,1,2,3",
+      "NoMixColumns": false,
+      "FinalMix": false,
+      "RconStart": 1,
+      "CounterOffset": 0,
+      "CounterBytes": 16,
+      "CounterLittleEndian": false
+    }
+  }
+}

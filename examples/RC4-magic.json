@@ -1,0 +1,67 @@
+{
+  "Version": 1,
+  "Algorithm": "RC4",
+  "Config": {
+    "Plain": {
+      "XorHex": "",
+      "Add": 0,
+      "Rotate": 0,
+      "SwapBytes": 0,
+      "Reverse": false
+    },
+    "Cipher": {
+      "XorHex": "",
+      "Add": 0,
+      "Rotate": 0,
+      "SwapBytes": 0,
+      "Reverse": false
+    },
+    "Key": {
+      "XorHex": "",
+      "Add": 0,
+      "Rotate": 0,
+      "SwapBytes": 0,
+      "Reverse": false
+    },
+    "Tea": {
+      "Left": 4,
+      "Right": 5,
+      "InitialSum": "0x00000000",
+      "KeyOrder": "0,1,2,3",
+      "ReverseWords": false,
+      "XorUpdate": false,
+      "IndexShift": 11,
+      "ZRight": 5,
+      "YLeft": 2,
+      "YRight": 3,
+      "ZLeft": 4,
+      "EShift": 2
+    },
+    "Rc4": {
+      "SBoxHex": "",
+      "ReverseS": true,
+      "KsaRounds": 1,
+      "KsaJ": 0,
+      "KsaAdd": 0,
+      "KeyOffset": 0,
+      "InitialI": 0,
+      "InitialJ": 0,
+      "Step": 1,
+      "PrgaAdd": 0,
+      "SwapBeforeOutput": true,
+      "ExtraDrop": 0
+    },
+    "Aes": {
+      "Rounds": 0,
+      "SBoxHex": "",
+      "CustomKeySBox": true,
+      "RowShifts": "0,1,2,3",
+      "NoMixColumns": false,
+      "FinalMix": false,
+      "RconStart": 1,
+      "CounterOffset": 0,
+      "CounterBytes": 16,
+      "CounterLittleEndian": false
+    }
+  }
+}
