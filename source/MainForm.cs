@@ -26,7 +26,7 @@ public sealed class MainForm : Form {
     public bool ShowErrors=true;
     public ErrorInfo LastProblem;
     public MainForm() {
-        Text="wcydecode";Font=new Font("Microsoft YaHei UI",9F);BackColor=Color.FromArgb(242,246,249);ForeColor=Ink;
+        Text="decode";Font=new Font("Microsoft YaHei UI",9F);BackColor=Color.FromArgb(242,246,249);ForeColor=Ink;
         ClientSize=new Size(1160,900);MinimumSize=new Size(1000,720);StartPosition=FormStartPosition.CenterScreen;AutoScaleMode=AutoScaleMode.Dpi;
         try{Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);}catch{}
         root=new TableLayoutPanel {Dock=DockStyle.Fill,ColumnCount=1,RowCount=7,Padding=new Padding(18,0,18,8)};
@@ -35,7 +35,7 @@ public sealed class MainForm : Form {
         var head=new TableLayoutPanel {Dock=DockStyle.Fill,BackColor=Navy,ColumnCount=1,RowCount=2,Padding=new Padding(22,3,10,3),Margin=new Padding(0,0,0,8)};
         head.RowStyles.Add(new RowStyle(SizeType.Percent,60));head.RowStyles.Add(new RowStyle(SizeType.Percent,40));
         title=new Label {Dock=DockStyle.Fill,Font=new Font("Microsoft YaHei UI",17,FontStyle.Bold),ForeColor=Color.White,TextAlign=ContentAlignment.MiddleLeft};
-        subtitle=new Label {Dock=DockStyle.Fill,Font=new Font("Microsoft YaHei UI",8.5F),ForeColor=Color.FromArgb(175,206,219),Text="WCYDECODE   /   本地处理 · TEA 系列 · RC4 · AES · 多进制输入 · 标准 / 魔改模式",TextAlign=ContentAlignment.MiddleLeft};
+        subtitle=new Label {Dock=DockStyle.Fill,Font=new Font("Microsoft YaHei UI",8.5F),ForeColor=Color.FromArgb(175,206,219),Text="DECODE   /   本地处理 · TEA 系列 · RC4 · AES · 多进制输入 · 标准 / 魔改模式",TextAlign=ContentAlignment.MiddleLeft};
         head.Controls.Add(title,0,0);head.Controls.Add(subtitle,0,1);root.Controls.Add(head,0,0);
         var nav=new TableLayoutPanel {Dock=DockStyle.Fill,ColumnCount=5,Margin=new Padding(0)};
         nav.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,64));nav.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,260));nav.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,64));nav.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,260));nav.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
@@ -83,7 +83,7 @@ public sealed class MainForm : Form {
     void ApplyRules() {
         if(page==null)return;
         string action=page.Operation.SelectedIndex==1?"加密":"解密";
-        title.Text=page.Algorithm+" "+action+(page.MagicChoice.SelectedIndex==1?" · 魔改":"");Text="wcydecode  |  "+title.Text;
+        title.Text=page.Algorithm+" "+action+(page.MagicChoice.SelectedIndex==1?" · 魔改":"");Text="decode  |  "+title.Text;
         inputFormat.Enabled=outputFormat.Enabled=!busy;
         inputGroup.Text=page.Operation.SelectedIndex==1?"输入明文":"输入密文";
         inputInfo.Text="支持二/八/十/十六进制字节与整数数组；文本保留空格和换行。";
@@ -104,7 +104,7 @@ public sealed class MainForm : Form {
     void DisplayResult(){if(result==null)return;try{output.Text=Codec.Format(result,outputFormat.SelectedIndex,resultBig);if(LastProblem!=null&&LastProblem.Title.Contains("结果显示")){LastProblem=null;SetStatus("已切换显示格式，原始结果完整保留。",false);}}catch(Exception e){output.Clear();Fail(e,"结果显示");}}
     void ClearResult(){result=null;output.Clear();resultInfo.Text="尚无结果";if(copy!=null)copy.Enabled=save.Enabled=transfer.Enabled=false;}
     void SetStatus(string message,bool error){status.Text=message;status.ForeColor=error?Color.FromArgb(174,53,53):Teal;tip.SetToolTip(status,message);}
-    void Fail(Exception e,string stage){Report(ErrorGuide.Explain(page==null?"wcydecode":page.Algorithm,e,stage));}
+    void Fail(Exception e,string stage){Report(ErrorGuide.Explain(page==null?"decode":page.Algorithm,e,stage));}
     void Report(ErrorInfo info){LastProblem=info;SetStatus(info.Title+"："+info.Detail,true);if(ShowErrors)using(var dialog=new ErrorDialog(info))dialog.ShowDialog(this);}
     void LoadExample(bool magic=false){if(busy)return;ClearResult();changing=true;input.Text=magic?page.MagicExample():page.Example();inputFormat.SelectedIndex=page.SavedInputFormat;outputFormat.SelectedIndex=page.SavedOutputFormat;changing=false;ApplyRules();SetStatus(magic?"已载入魔改明文与配置。先加密，再点“结果 → 输入”验证解密。":"已载入标准示例，点击生成结果。",false);}
     void Transfer(){if(result==null)return;byte[] bytes=(byte[])result.Clone();bool be=resultBig;page.Operation.SelectedIndex=1-page.Operation.SelectedIndex;changing=true;inputFormat.SelectedIndex=0;input.Text=Codec.Format(bytes,0,be);page.Endian.SelectedIndex=be?1:0;changing=false;ApplyRules();SetStatus("已转为 Hex 输入并切换操作，魔改配置保持一致。",false);}

@@ -34,7 +34,7 @@ public static class ErrorGuide {
 
 public sealed class ErrorDialog : Form {
     public ErrorDialog(ErrorInfo info) {
-        Text="wcydecode — 错误详情与修改建议";Font=new Font("Microsoft YaHei UI",9F);StartPosition=FormStartPosition.CenterParent;ClientSize=new Size(720,480);MinimumSize=new Size(620,440);MaximizeBox=false;MinimizeBox=false;BackColor=Color.FromArgb(248,249,251);
+        Text="decode — 错误详情与修改建议";Font=new Font("Microsoft YaHei UI",9F);StartPosition=FormStartPosition.CenterParent;ClientSize=new Size(720,480);MinimumSize=new Size(620,440);MaximizeBox=false;MinimizeBox=false;BackColor=Color.FromArgb(248,249,251);
         Icon=SystemIcons.Warning;
         var root=new TableLayoutPanel {Dock=DockStyle.Fill,Padding=new Padding(20),ColumnCount=1,RowCount=5};
         root.RowStyles.Add(new RowStyle(SizeType.Absolute,44));root.RowStyles.Add(new RowStyle(SizeType.Absolute,90));root.RowStyles.Add(new RowStyle(SizeType.Absolute,32));root.RowStyles.Add(new RowStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.Absolute,64));Controls.Add(root);

@@ -1,4 +1,4 @@
-# wcydecode
+# decode
 
 Windows 本地 TEA / XTEA / XXTEA、RC4、AES 标准与魔改加解密工具，面向 CTF 与算法学习。
 
@@ -12,7 +12,7 @@ Windows 本地 TEA / XTEA / XXTEA、RC4、AES 标准与魔改加解密工具，�
 
 ## 使用
 
-下载仓库 ZIP 并完整解压，双击 `wcydecode.exe`。
+下载仓库 ZIP 并完整解压，双击 `decode.exe`。
 
 运行环境：Windows 10/11，.NET Framework 4.5 或以上，推荐 4.8。
 
@@ -44,7 +44,7 @@ Windows 本地 TEA / XTEA / XXTEA、RC4、AES 标准与魔改加解密工具，�
 在项目根目录的命令提示符中运行自检：
 
 ```bat
-start /wait "" wcydecode.exe --self-test self-test-new.log
+start /wait "" decode.exe --self-test self-test-new.log
 ```
 
 自检需要 `source/testdata/`。本地测试日志不纳入版本管理。

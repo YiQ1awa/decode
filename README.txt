@@ -1,8 +1,8 @@
-﻿wcydecode 3.0 — TEA / RC4 / AES 标准与魔改加解密工具
+decode 3.0 — TEA / RC4 / AES 标准与魔改加解密工具
 ============================================================
 
 一、启动与新版范围
-解压后双击 wcydecode.exe；也可直接使用桌面\flag\wcydecode\wcydecode.exe。
+解压后双击 decode.exe；也可直接使用桌面\flag\decode\decode.exe。
 Windows 10/11，32/64 位；需要 .NET Framework 4.5 或以上（推荐 4.8，通常已内置）。
 无需 Python、Java 或管理员权限；数据全部在本地处理，不联网，不自动记录 Key。
 现在只保留三个家族、五个算法：TEA / XTEA / XXTEA、RC4、AES。
@@ -184,7 +184,7 @@ RC4A/VMPC、AES-GCM/CCM、任意有限域/列混淆矩阵或目标专有压缩�
 screenshots 为实际运行截图，source 为完整源码及测试向量。
 
 重新自检（在本目录的命令提示符）：
-  start /wait "" wcydecode.exe --self-test self-test-new.log
+  start /wait "" decode.exe --self-test self-test-new.log
 自检需要 source\testdata；普通运行不依赖源码或 Python。
 重新编译：进入 source，双击 build.bat，使用系统 C# 编译器。
 重新生成魔改参考向量只需 Python 3：python make_magic_vectors.py。
