@@ -197,3 +197,15 @@ XXTEA 作者原文：https://www.cl.cam.ac.uk/ftp/users/djw3/xxtea.ps
 AES FIPS197：https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf
 RC4 RFC6229：https://www.rfc-editor.org/rfc/rfc6229.txt
 应用源码以 MIT 许可证提供，见 LICENSE.txt。
+
+decode 3.1.0 使用补充
+====================
+主界面新增“任务 / 参数”菜单：可预览实际输入字节、Key/IV 与有效参数，保存/载入完整任务，导出 Python 调用复现脚本。
+完整任务包含 Key、IV、输入数据、模式、填充、端序、Delta、轮数、Drop-N、魔改规则及输出格式。请勿公开真实敏感任务。
+Python 调用脚本需要 decode.exe，并非独立密码算法实现。
+命令行：decode.exe --task task.json result.bin，结果保存为原始字节。
+修改参数后旧结果标为过期，重新计算后才能复制、保存或转输入。
+取消计算可中止算法循环；运行中关闭窗口会先请求取消。
+Hex 现在保留短字节边界：0x1, 0x2 -> 01 02；负 Hex 拒绝。连续 Hex 必须每字节两位。
+Zero 解密默认删除尾部零；新增保留零填充选项，供后续按原文长度截取。
+RC4 新增 KeyStride 与 OutputOffset；旧魔改 JSON 缺省时分别为 1 和 0。

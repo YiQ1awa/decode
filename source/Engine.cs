@@ -7,7 +7,7 @@ using System.Globalization;
 namespace WcyTea {
 public sealed class Options {
     public string Algorithm = "TEA", Mode = "ECB", Padding = "None";
-    public bool Encrypt, BigEndian, KeyBigEndian, IncludeLength;
+    public bool Encrypt, BigEndian, KeyBigEndian, IncludeLength, PreserveZeroPadding;
     public int Rounds = 32;
     public uint Delta = 0x9E3779B9;
     public byte[] Key, IV;
@@ -38,11 +38,31 @@ public static class Codec {
         if(f<0||f>=Formats.Length)throw new FormatException("未知输入格式。");
         if(f>=11)return RadixCodec.Parse(text,f,be);
         if (f == 0 || f == 9 || f == 10) {
-            string h = Regex.Replace(text, @"0[xX]|[\s,:;\[\]{}\-]", "");
-            if (h.Length % 2 != 0 || !Regex.IsMatch(h, @"\A[0-9a-fA-F]*\z")) throw new FormatException("Hex 格式错误：每字节需两位十六进制，可使用空格、逗号和 0x 前缀。");
-            byte[] a = new byte[h.Length/2];
-            for (int i=0;i<a.Length;i++) a[i] = Convert.ToByte(h.Substring(i*2,2),16);
-            return a;
+            // Separate byte tokens before removing prefixes: 0x1,0x2 means 01 02.
+            string cleanHex = Regex.Replace(text, @"[\[\]{}]", " ").Trim();
+            if(cleanHex.Length==0)return new byte[0];
+            if(cleanHex.StartsWith("-",StringComparison.Ordinal) || Regex.IsMatch(cleanHex,@"(^|[\s,:;])-[0-9a-fA-F]"))
+                throw new FormatException("Hex 字节不能为负数。");
+            bool separated=Regex.IsMatch(cleanHex,@"[\s,:;\-]");
+            string[] parts=separated?Regex.Split(cleanHex,@"[\s,:;\-]+",RegexOptions.None):new[]{cleanHex};
+            var parsed=new List<byte>();
+            foreach(string part in parts){
+                if(part.Length==0)continue;
+                bool prefix=part.StartsWith("0x",StringComparison.OrdinalIgnoreCase);
+                string h=prefix?part.Substring(2):part;
+                if(!Regex.IsMatch(h,@"\A[0-9a-fA-F]+\z"))throw new FormatException("Hex 包含无效字符或空的 0x 前缀。");
+                if(separated){
+                    if(h.Length==1)parsed.Add(Convert.ToByte(h,16));
+                    else {
+                        if(h.Length%2!=0)throw new FormatException("Hex 分组需为一位短字节或偶数位完整字节。");
+                        for(int n=0;n<h.Length;n+=2)parsed.Add(Convert.ToByte(h.Substring(n,2),16));
+                    }
+                }else{
+                    if(h.Length%2!=0)throw new FormatException("连续 Hex 必须每字节两位；单个短字节请写成 07。");
+                    for(int n=0;n<h.Length;n+=2)parsed.Add(Convert.ToByte(h.Substring(n,2),16));
+                }
+            }
+            return parsed.ToArray();
         }
         if (f == 1) return Convert.FromBase64String(text);
         if (f >= 2 && f <= 4) return TextEncoding(f).GetBytes(text);
@@ -119,6 +139,7 @@ public static class Engine {
         else {
             byte[] chain=o.Mode=="CBC"?(byte[])o.IV.Clone():new byte[8];
             for(int p=0;p<a.Length;p+=8) {
+                if((p&4095)==0)Computation.Check();
                 byte[] saved=new byte[8];
                 if(o.Mode=="CBC") {
                     if(o.Encrypt) for(int j=0;j<8;j++) a[p+j]^=chain[j];
@@ -137,7 +158,7 @@ public static class Engine {
                 if(len==0 || len>cap || len<cap-3) throw new ArgumentException("XXTEA 长度字段无效：请检查 Key、字节序、Delta、轮数和封装格式。");
                 for(int i=(int)len;i<cap;i++) if(a[i]!=0) throw new ArgumentException("XXTEA 长度字段后的对齐字节非零，参数可能不匹配。");
                 Array.Resize(ref a,(int)len);
-            } else a=Unpad(a,block,o.Padding);
+            } else if(!(o.Padding=="Zero"&&o.PreserveZeroPadding))a=Unpad(a,block,o.Padding);
         }
         return a;
     }
@@ -166,6 +187,7 @@ public static class Engine {
             if(!o.Encrypt&&t.ReverseWords){uint tmp=x;x=y;y=tmp;}
             uint sum=o.Encrypt?initialSum:initialSum+o.Delta*(uint)o.Rounds;
             for(int i=0;i<o.Rounds;i++) {
+                if((i&1023)==0)Computation.Check();
                 if(o.Algorithm=="TEA") {
                     if(o.Encrypt) {sum+=o.Delta;x=Update(x,((y<<t.Left)+k[0])^(y+sum)^((y>>t.Right)+k[1]),true,t.XorUpdate);y=Update(y,((x<<t.Left)+k[2])^(x+sum)^((x>>t.Right)+k[3]),true,t.XorUpdate);}
                     else {y=Update(y,((x<<t.Left)+k[2])^(x+sum)^((x>>t.Right)+k[3]),false,t.XorUpdate);x=Update(x,((y<<t.Left)+k[0])^(y+sum)^((y>>t.Right)+k[1]),false,t.XorUpdate);sum-=o.Delta;}
@@ -188,13 +210,14 @@ public static class Engine {
             uint sum=o.Encrypt?initialSum:initialSum+o.Delta*(uint)rounds;
             uint z=v[n-1], y=v[0];
             for(int r=0;r<rounds;r++) {
+                Computation.Check();
                 if(o.Encrypt) {
                     sum+=o.Delta; uint e=(sum>>t.EShift)&3;
-                    for(int p=0;p<n-1;p++) { y=v[p+1]; v[p]=Update(v[p],Mix(z,y,sum,k,p,e,t),true,t.XorUpdate); z=v[p]; }
+                    for(int p=0;p<n-1;p++) { if((p&4095)==0)Computation.Check(); y=v[p+1]; v[p]=Update(v[p],Mix(z,y,sum,k,p,e,t),true,t.XorUpdate); z=v[p]; }
                     y=v[0]; v[n-1]=Update(v[n-1],Mix(z,y,sum,k,n-1,e,t),true,t.XorUpdate); z=v[n-1];
                 } else {
                     uint e=(sum>>t.EShift)&3;
-                    for(int p=n-1;p>0;p--) { z=v[p-1]; v[p]=Update(v[p],Mix(z,y,sum,k,p,e,t),false,t.XorUpdate); y=v[p]; }
+                    for(int p=n-1;p>0;p--) { if((p&4095)==0)Computation.Check(); z=v[p-1]; v[p]=Update(v[p],Mix(z,y,sum,k,p,e,t),false,t.XorUpdate); y=v[p]; }
                     z=v[n-1]; v[0]=Update(v[0],Mix(z,y,sum,k,0,e,t),false,t.XorUpdate); y=v[0]; sum-=o.Delta;
                 }
             }
