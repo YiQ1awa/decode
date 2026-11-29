@@ -8,12 +8,12 @@ if not exist "%DECODE_CSC%" goto missing
 if errorlevel 1 goto failed
 echo Build successful: ..\decode.exe
 popd
-if /i not "%~1"=="--ci" pause
+pause
 exit /b 0
 :missing
 echo .NET Framework C# compiler was not found. Install .NET Framework 4.8.
 :failed
 echo Build failed. See error above.
 popd
-if /i not "%~1"=="--ci" pause
+pause
 exit /b 1

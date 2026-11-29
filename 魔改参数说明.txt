@@ -78,10 +78,3 @@ Config.Aes：
 不支持任意轮密钥表、任意 MixColumns 矩阵、改变有限域多项式或重新安排 AES 轮步骤。
 
 如需表达当前参数以外的目标实现，请依据源码调整，不能把“魔改”当作任意程序的自动识别。
-
-3.1.0 RC4 新参数
-KSA Key 索引步长 KeyStride：key[(i*KeyStride+KeyOffset)%key.Length]，0..255，默认 1。
-PRGA 输出索引偏移 OutputOffset：S[(S[i]+S[j]+OutputOffset)&255]，0..255，默认 0。
-例如 key[(5*i)&15]（16字节 Key）可设 KeyStride=5、KeyOffset=0；输出索引 +13 设 OutputOffset=13。
-这些参数仍由“先交换 S 再输出”选项决定取样时机。输出值额外 ^165 可在“密文后处理”的重复 XOR 掩码中填写 A5。
-完整任务 JSON 与魔改 JSON 是两种文件；前者从主界面“任务 / 参数”保存，后者从魔改对话框导出。

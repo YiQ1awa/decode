@@ -42,7 +42,7 @@ def config():
     byte = dict(XorHex='',Add=0,Rotate=0,SwapBytes=0,Reverse=False)
     return dict(Plain=byte.copy(), Cipher=byte.copy(), Key=byte.copy(),
         Tea=dict(Left=4,Right=5,InitialSum='0x00000000',KeyOrder='0,1,2,3',ReverseWords=False,XorUpdate=False,IndexShift=11,ZRight=5,YLeft=2,YRight=3,ZLeft=4,EShift=2),
-        Rc4=dict(SBoxHex='',ReverseS=False,KsaRounds=1,KsaJ=0,KsaAdd=0,KeyOffset=0,KeyStride=1,OutputOffset=0,InitialI=0,InitialJ=0,Step=1,PrgaAdd=0,SwapBeforeOutput=True,ExtraDrop=0),
+        Rc4=dict(SBoxHex='',ReverseS=False,KsaRounds=1,KsaJ=0,KsaAdd=0,KeyOffset=0,InitialI=0,InitialJ=0,Step=1,PrgaAdd=0,SwapBeforeOutput=True,ExtraDrop=0),
         Aes=dict(Rounds=0,SBoxHex='',CustomKeySBox=True,RowShifts='0,1,2,3',NoMixColumns=False,FinalMix=False,RconStart=1,CounterOffset=0,CounterBytes=16,CounterLittleEndian=False))
 
 def random_bytes(n):
@@ -111,7 +111,7 @@ def rc4(data, key, drop, t):
     j = t['KsaJ']
     for _ in range(t['KsaRounds']):
         for i in range(256):
-            j = (j+s[i]+key[(i*t.get('KeyStride',1)+t['KeyOffset']) % len(key)]+t['KsaAdd']) % 256
+            j = (j+s[i]+key[(i+t['KeyOffset']) % len(key)]+t['KsaAdd']) % 256
             s[i],s[j] = s[j],s[i]
     i,j = t['InitialI'],t['InitialJ']
     stream = bytearray()
@@ -121,7 +121,7 @@ def rc4(data, key, drop, t):
         j = (j+s[i]+t['PrgaAdd']) % 256
         if t['SwapBeforeOutput']:
             s[i],s[j] = s[j],s[i]
-        k = s[(s[i]+s[j]+t.get('OutputOffset',0)) % 256]
+        k = s[(s[i]+s[j]) % 256]
         if not t['SwapBeforeOutput']:
             s[i],s[j] = s[j],s[i]
         if n >= skip:
@@ -249,7 +249,7 @@ for alg in ['TEA','XTEA','XXTEA','RC4','AES']:
             if length:pad='None'
         elif alg=='RC4':
             s=list(range(256));RNG.shuffle(s)
-            c['Rc4'].update(SBoxHex=bytes(s).hex() if i%3==0 else '',ReverseS=bool(i&1),KsaRounds=1+i%3,KsaJ=i%256,KsaAdd=i*3%256,KeyOffset=i*7%256,KeyStride=[1,3,5,255][i%4],OutputOffset=i*13%256,InitialI=i*5%256,InitialJ=i*11%256,Step=[0,1,3,255][i%4],PrgaAdd=i*13%256,SwapBeforeOutput=bool(i&2),ExtraDrop=[0,1,768][i%3]);drop=i%17
+            c['Rc4'].update(SBoxHex=bytes(s).hex() if i%3==0 else '',ReverseS=bool(i&1),KsaRounds=1+i%3,KsaJ=i%256,KsaAdd=i*3%256,KeyOffset=i*7%256,InitialI=i*5%256,InitialJ=i*11%256,Step=[0,1,3,255][i%4],PrgaAdd=i*13%256,SwapBeforeOutput=bool(i&2),ExtraDrop=[0,1,768][i%3]);drop=i%17
         else:
             mode=['ECB','CBC','CTR','CFB8','CFB128','OFB'][i%6]
             if mode not in ('ECB','CBC'):pad='None'

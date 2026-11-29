@@ -10,7 +10,3 @@ obj/
 .env.*
 *.user
 *.suo
-# Default exported tasks may contain user keys and input data.
-/task.json
-/replay.py
-/result.bin
